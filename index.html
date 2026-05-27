@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日どこ行く？ - お出かけ決定アプリ</title>
+    <meta name="description" content="その日の状況から最適なお出かけ先を提案するアプリ">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- ===== HERO / START ===== -->
+        <section id="view-start" class="view active">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="hero-icon">🗺️</div>
+                <h1>今日どこ行く？</h1>
+                <p class="hero-sub">行き先が決まらない時間、もうおわりにしよう。<br>状況を入れるだけで、ぴったりの場所を提案します。</p>
+                <button id="start-btn" class="cta-btn">はじめる <span class="arrow">→</span></button>
+            </div>
+        </section>
+
+        <!-- ===== WIZARD ===== -->
+        <section id="view-wizard" class="view hidden">
+            <!-- Progress bar -->
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <!-- Steps -->
+            <div class="wizard-container">
+
+                <!-- Step 1: 都道府県 -->
+                <div class="step active" id="step-1">
+                    <div class="step-emoji">🏠</div>
+                    <h2>今どこにいる？</h2>
+                    <p class="step-desc">住んでいる・今いる都道府県を選んでください</p>
+                    <select id="sel-pref" class="big-select">
+                        <option value="" disabled selected>都道府県を選ぶ</option>
+                        <optgroup label="関東">
+                            <option value="tokyo">東京都</option>
+                            <option value="kanagawa">神奈川県</option>
+                            <option value="saitama">埼玉県</option>
+                            <option value="chiba">千葉県</option>
+                            <option value="ibaraki">茨城県</option>
+                            <option value="tochigi">栃木県</option>
+                            <option value="gunma">群馬県</option>
+                        </optgroup>
+                        <optgroup label="関西">
+                            <option value="osaka">大阪府</option>
+                            <option value="kyoto">京都府</option>
+                            <option value="hyogo">兵庫県</option>
+                            <option value="nara">奈良県</option>
+                            <option value="shiga">滋賀県</option>
+                            <option value="wakayama">和歌山県</option>
+                        </optgroup>
+                        <optgroup label="東海">
+                            <option value="aichi">愛知県</option>
+                            <option value="shizuoka">静岡県</option>
+                            <option value="gifu">岐阜県</option>
+                            <option value="mie">三重県</option>
+                        </optgroup>
+                        <optgroup label="北海道・東北">
+                            <option value="hokkaido">北海道</option>
+                            <option value="aomori">青森県</option>
+                            <option value="iwate">岩手県</option>
+                            <option value="miyagi">宮城県</option>
+                            <option value="akita">秋田県</option>
+                            <option value="yamagata">山形県</option>
+                            <option value="fukushima">福島県</option>
+                        </optgroup>
+                        <optgroup label="九州・沖縄">
+                            <option value="fukuoka">福岡県</option>
+                            <option value="saga">佐賀県</option>
+                            <option value="nagasaki">長崎県</option>
+                            <option value="kumamoto">熊本県</option>
+                            <option value="oita">大分県</option>
+                            <option value="miyazaki">宮崎県</option>
+                            <option value="kagoshima">鹿児島県</option>
+                            <option value="okinawa">沖縄県</option>
+                        </optgroup>
+                        <optgroup label="その他">
+                            <option value="other">その他</option>
+                        </optgroup>
+                    </select>
+                    <button class="next-btn" data-next="2">次へ →</button>
+                </div>
+
+                <!-- Step 2: 移動手段 -->
+                <div class="step hidden" id="step-2">
+                    <div class="step-emoji">🚗</div>
+                    <h2>今日の移動手段は？</h2>
+                    <p class="step-desc">複数ある場合は主に使うものを選んでください</p>
+                    <div class="option-grid" id="transport-grid">
+                        <button class="option-card" data-value="car" data-group="transport">
+                            <span class="opt-icon">🚗</span>
+                            <span class="opt-label">車（自分で運転）</span>
+                        </button>
+                        <button class="option-card" data-value="car-passenger" data-group="transport">
+                            <span class="opt-icon">🪑</span>
+                            <span class="opt-label">車（乗せてもらう）</span>
+                        </button>
+                        <button class="option-card" data-value="train" data-group="transport">
+                            <span class="opt-icon">🚃</span>
+                            <span class="opt-label">電車・バス</span>
+                        </button>
+                        <button class="option-card" data-value="bike" data-group="transport">
+                            <span class="opt-icon">🚲</span>
+                            <span class="opt-label">自転車・バイク</span>
+                        </button>
+                        <button class="option-card" data-value="walk" data-group="transport">
+                            <span class="opt-icon">🚶</span>
+                            <span class="opt-label">徒歩のみ</span>
+                        </button>
+                    </div>
+                    <button class="next-btn hidden" data-next="3">次へ →</button>
+                    <button class="back-btn" data-back="1">← 戻る</button>
+                </div>
+
+                <!-- Step 3: 体力 -->
+                <div class="step hidden" id="step-3">
+                    <div class="step-emoji">⚡</div>
+                    <h2>今日の体力・テンションは？</h2>
+                    <p class="step-desc">正直に選んでください。それが一番大事です</p>
+                    <div class="energy-slider-wrap">
+                        <input type="range" id="energy-slider" min="1" max="5" value="3" class="energy-slider">
+                        <div class="energy-labels">
+                            <span>😴 ぐったり</span>
+                            <span>😐 普通</span>
+                            <span>🔥 最高</span>
+                        </div>
+                        <div id="energy-display" class="energy-display">😐 普通 (3/5)</div>
+                    </div>
+                    <button class="next-btn" data-next="4">次へ →</button>
+                    <button class="back-btn" data-back="2">← 戻る</button>
+                </div>
+
+                <!-- Step 4: 予算 -->
+                <div class="step hidden" id="step-4">
+                    <div class="step-emoji">💴</div>
+                    <h2>今日の予算は？</h2>
+                    <p class="step-desc">交通費・食事・入場料などトータルで</p>
+                    <div class="option-grid" id="budget-grid">
+                        <button class="option-card" data-value="0" data-group="budget">
+                            <span class="opt-icon">🆓</span>
+                            <span class="opt-label">無料・節約</span>
+                            <span class="opt-sub">0〜500円</span>
+                        </button>
+                        <button class="option-card" data-value="1500" data-group="budget">
+                            <span class="opt-icon">💸</span>
+                            <span class="opt-label">ちょっとだけ</span>
+                            <span class="opt-sub">〜2,000円</span>
+                        </button>
+                        <button class="option-card" data-value="3000" data-group="budget">
+                            <span class="opt-icon">💳</span>
+                            <span class="opt-label">まあまあ使える</span>
+                            <span class="opt-sub">〜5,000円</span>
+                        </button>
+                        <button class="option-card" data-value="7000" data-group="budget">
+                            <span class="opt-icon">💰</span>
+                            <span class="opt-label">しっかり使う</span>
+                            <span class="opt-sub">〜10,000円</span>
+                        </button>
+                        <button class="option-card" data-value="15000" data-group="budget">
+                            <span class="opt-icon">👑</span>
+                            <span class="opt-label">今日は贅沢</span>
+                            <span class="opt-sub">10,000円〜</span>
+                        </button>
+                    </div>
+                    <button class="next-btn hidden" data-next="5">次へ →</button>
+                    <button class="back-btn" data-back="3">← 戻る</button>
+                </div>
+
+                <!-- Step 5: 一人 or 複数 -->
+                <div class="step hidden" id="step-5">
+                    <div class="step-emoji">👥</div>
+                    <h2>誰と行く？</h2>
+                    <div class="option-grid" id="companion-grid">
+                        <button class="option-card" data-value="solo" data-group="companion">
+                            <span class="opt-icon">🙋</span>
+                            <span class="opt-label">一人</span>
+                        </button>
+                        <button class="option-card" data-value="couple" data-group="companion">
+                            <span class="opt-icon">💑</span>
+                            <span class="opt-label">恋人と</span>
+                        </button>
+                        <button class="option-card" data-value="friends" data-group="companion">
+                            <span class="opt-icon">👫</span>
+                            <span class="opt-label">友達と</span>
+                        </button>
+                        <button class="option-card" data-value="family" data-group="companion">
+                            <span class="opt-icon">👨‍👩‍👧</span>
+                            <span class="opt-label">家族と</span>
+                        </button>
+                    </div>
+                    <button class="next-btn hidden" id="suggest-btn" data-next="result">提案してもらう ✨</button>
+                    <button class="back-btn" data-back="4">← 戻る</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== RESULT ===== -->
+        <section id="view-result" class="view hidden">
+            <div class="result-header">
+                <h1>🎯 あなたへの提案</h1>
+                <p id="result-context-label" class="context-label"></p>
+            </div>
+            <div id="result-cards" class="result-cards"></div>
+            <div class="result-actions">
+                <button id="retry-btn" class="retry-btn">🔄 もう一度提案してもらう</button>
+                <button id="restart-btn" class="restart-btn">↩ 最初からやり直す</button>
+            </div>
+        </section>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
